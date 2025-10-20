@@ -10,9 +10,10 @@ export interface NewCollaborator {
 
 @Component({
   selector: 'app-nfs-add-collaborator',
-  standalone: false,
+  standalone: true,
   templateUrl: './nfs-add-collaborator.component.html',
-  styleUrls: ['./nfs-add-collaborator.component.scss']
+  styleUrls: ['./nfs-add-collaborator.component.scss'],
+  imports: [CommonModule, ReactiveFormsModule]
 })
 export class NfsAddCollaboratorComponent implements OnInit {
   @Output() collaboratorAdded = new EventEmitter<NewCollaborator>();

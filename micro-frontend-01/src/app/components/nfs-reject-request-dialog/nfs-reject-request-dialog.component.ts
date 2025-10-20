@@ -10,9 +10,10 @@ export interface RejectRequestData {
 
 @Component({
   selector: 'app-nfs-reject-request-dialog',
-  standalone: false,
+  standalone: true,
   templateUrl: './nfs-reject-request-dialog.component.html',
-  styleUrls: ['./nfs-reject-request-dialog.component.scss']
+  styleUrls: ['./nfs-reject-request-dialog.component.scss'],
+  imports: [CommonModule, ReactiveFormsModule]
 })
 export class NfsRejectRequestDialogComponent {
   @Input() data: RejectRequestData = { requestId: '', requestTitle: '' };

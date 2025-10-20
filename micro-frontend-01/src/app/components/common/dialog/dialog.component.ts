@@ -12,7 +12,8 @@ export interface DialogData {
 
 @Component({
   selector: 'app-dialog',
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule],
   template: `
     <div class="dialog-container">
       <h2 class="dialog-title">{{ data.title }}</h2>

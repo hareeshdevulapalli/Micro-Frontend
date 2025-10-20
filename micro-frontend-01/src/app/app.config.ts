@@ -2,6 +2,7 @@ import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideClientHydration } from '@angular/platform-browser';
 
 import { routes } from './app.routes';
 import { AuthenticationService } from './core/services/authentication.service';
@@ -21,16 +22,17 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(),
     provideAnimations(),
+    provideClientHydration(),
     AuthenticationService,
     AppConfigService,
     DataService,
     LoadingService,
     RepositoryService,
-        UtilityService,
-        DocContributeService,
-        CustomFilterService,
-        CheckBoxSelectionService,
-        ToolbarService,
-        LinkService
+    UtilityService,
+    DocContributeService,
+    CustomFilterService,
+    CheckBoxSelectionService,
+    ToolbarService,
+    LinkService
   ]
 };

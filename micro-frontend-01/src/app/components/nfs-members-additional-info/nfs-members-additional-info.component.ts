@@ -16,9 +16,10 @@ export interface MemberAdditionalInfo {
 
 @Component({
   selector: 'app-nfs-members-additional-info',
-  standalone: false,
+  standalone: true,
   templateUrl: './nfs-members-additional-info.component.html',
-  styleUrls: ['./nfs-members-additional-info.component.scss']
+  styleUrls: ['./nfs-members-additional-info.component.scss'],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule]
 })
 export class NfsMembersAdditionalInfoComponent implements OnInit, OnChanges {
   @Input() memberInfo: MemberAdditionalInfo | null = null;

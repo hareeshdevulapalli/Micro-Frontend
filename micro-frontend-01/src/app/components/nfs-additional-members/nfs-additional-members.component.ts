@@ -12,7 +12,8 @@ export interface AdditionalMember {
 
 @Component({
   selector: 'app-nfs-additional-members',
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
   template: `
     <div class="additional-members">
       <h3>Additional Members</h3>

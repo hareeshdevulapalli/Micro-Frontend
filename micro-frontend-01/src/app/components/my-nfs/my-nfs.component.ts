@@ -4,17 +4,15 @@ import { AppConfigService, KeyValuePair, AppConfigDTO } from '../../core/service
 import { DataService } from '../../core/services/data-service.service';
 import { LoadingService } from '../../core/services/loading.service';
 import { RepositoryService } from '../../core/services/repository.service';
-import { DialogComponent } from '../common/dialog/dialog.component';
-// import { MatDialog, MatDialogRef } from '@angular/material/dialog'; // Commented out due to Material version issues
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { FormValidator } from '@syncfusion/ej2-inputs';
 import { Subject, Subscription } from 'rxjs';
 import { 
-  MultiSelectComponent, 
-  DropDownListComponent, 
-  DropDownTreeComponent,
+  MultiSelectModule, 
+  DropDownListModule, 
+  DropDownTreeModule,
   CheckBoxSelectionService
 } from '@syncfusion/ej2-angular-dropdowns';
 import { AutoComplete } from '@syncfusion/ej2-dropdowns';
@@ -26,28 +24,27 @@ import { orderBy } from 'lodash';
 import * as moment from 'moment';
 import { NegativeNewsRunDTO } from '../../shared/models/negative-news-run-dto.model';
 import { NfsDTO, NfsDashboardEntry, NfsApprovalDashboardEntry, NfsApproveDashboardRequest, HttpNfsResponseMessage, HttpNfsCountryResponseMessage, HttpNfsUserSearchRequest } from '../../shared/models/nfs-dto.model';
-// import { MatTooltip } from '@angular/material/tooltip'; // Commented out due to Material version issues
 import { DocContributeService } from '../../core/services/doc-contribute.service';
 import { CustomFilterService } from '../../core/services/custom-filter.service';
 import { FiltersDataDTO } from '../../shared/models/option-list.model';
-import { NfsRejectRequestDialogComponent } from '../nfs-reject-request-dialog/nfs-reject-request-dialog.component';
-import { NfsAdditionalMembersComponent } from '../nfs-additional-members/nfs-additional-members.component';
 import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
-import { NfsCollaboratorComponent } from '../nfs-collaborator/nfs-collaborator.component';
-import { NfsAddCollaboratorComponent } from '../nfs-add-collaborator/nfs-add-collaborator.component';
 import { Clipboard } from '@angular/cdk/clipboard';
-import { NfsconfirmationdialogComponent } from '../nfsconfirmationdialog/nfsconfirmationdialog.component';
 import { RouterPath } from '../../shared/models/routerPath.model';
-import { NfsMembersAdditionalInfoComponent } from '../nfs-members-additional-info/nfs-members-additional-info.component';
-// import {event} from 'jquery'; // Commented out as it might cause issues
 import { ChangeDetectorRef } from '@angular/core';
 import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-my-nfs',
-  standalone: false,
+  standalone: true,
   templateUrl: './my-nfs.component.html',
-  styleUrls: ['./my-nfs.component.scss']
+  styleUrls: ['./my-nfs.component.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MultiSelectModule,
+    DropDownListModule,
+    DropDownTreeModule
+  ]
 })
 export class MyNfsComponent implements OnInit, OnDestroy {
   nfsForm: FormGroup;

@@ -12,9 +12,10 @@ export interface ConfirmationData {
 
 @Component({
   selector: 'app-nfsconfirmationdialog',
-  standalone: false,
+  standalone: true,
   templateUrl: './nfsconfirmationdialog.component.html',
-  styleUrls: ['./nfsconfirmationdialog.component.scss']
+  styleUrls: ['./nfsconfirmationdialog.component.scss'],
+  imports: [CommonModule]
 })
 export class NfsconfirmationdialogComponent {
   @Input() data: ConfirmationData = { title: '', message: '' };
