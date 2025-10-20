@@ -1,0 +1,66 @@
+<div class="reject-dialog">
+  <h2 class="dialog-title">Reject Request</h2>
+  <div class="dialog-content">
+    <p>Are you sure you want to reject this request?</p>
+    <p><strong>{{ data.requestTitle }}</strong></p>
+    
+    <form [formGroup]="rejectForm" class="reject-form">
+      <div class="form-group">
+        <label for="reason">Reason for rejection *</label>
+        <select 
+          id="reason"
+          formControlName="reason" 
+          class="form-control"
+          [class.error]="rejectForm.get('reason')?.invalid && rejectForm.get('reason')?.touched">
+          <option value="">Select a reason</option>
+          <option value="insufficient-information">Insufficient Information</option>
+          <option value="duplicate-request">Duplicate Request</option>
+          <option value="not-applicable">Not Applicable</option>
+          <option value="policy-violation">Policy Violation</option>
+          <option value="other">Other</option>
+        </select>
+        <div class="error-message" *ngIf="rejectForm.get('reason')?.invalid && rejectForm.get('reason')?.touched">
+          Please select a reason for rejection
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="comments">Additional Comments</label>
+        <textarea 
+          id="comments"
+          formControlName="comments" 
+          placeholder="Provide additional details about the rejection..."
+          rows="4"
+          class="form-control textarea">
+        </textarea>
+      </div>
+      
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input 
+            type="checkbox" 
+            formControlName="notifyRequester"
+            class="checkbox">
+          <span class="checkmark"></span>
+          Notify the requester via email
+        </label>
+      </div>
+    </form>
+  </div>
+  
+  <div class="dialog-actions">
+    <button 
+      type="button" 
+      class="btn btn-secondary" 
+      (click)="onCancel()">
+      Cancel
+    </button>
+    <button 
+      type="button" 
+      class="btn btn-danger" 
+      (click)="onReject()"
+      [disabled]="!rejectForm.valid">
+      Reject Request
+    </button>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+<div class="add-collaborator">
+  <div class="header">
+    <h3>Add New Collaborator</h3>
+    <p class="subtitle">Invite a new team member to collaborate on this project</p>
+  </div>
+  
+  <form [formGroup]="collaboratorForm" (ngSubmit)="onSubmit()" class="collaborator-form">
+    <div class="form-group">
+      <label for="name">Full Name *</label>
+      <input 
+        id="name"
+        type="text" 
+        formControlName="name" 
+        placeholder="Enter collaborator's full name"
+        class="form-control"
+        [class.error]="collaboratorForm.get('name')?.invalid && collaboratorForm.get('name')?.touched">
+      <div class="error-message" *ngIf="getFieldError('name')">
+        {{ getFieldError('name') }}
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="email">Email Address *</label>
+      <input 
+        id="email"
+        type="email" 
+        formControlName="email" 
+        placeholder="Enter email address"
+        class="form-control"
+        [class.error]="collaboratorForm.get('email')?.invalid && collaboratorForm.get('email')?.touched">
+      <div class="error-message" *ngIf="getFieldError('email')">
+        {{ getFieldError('email') }}
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="role">Role *</label>
+      <select 
+        id="role"
+        formControlName="role" 
+        class="form-control"
+        [class.error]="collaboratorForm.get('role')?.invalid && collaboratorForm.get('role')?.touched">
+        <option value="">Select a role</option>
+        <option *ngFor="let role of roles" [value]="role.value">
+          {{ role.label }}
+        </option>
+      </select>
+      <div class="error-message" *ngIf="getFieldError('role')">
+        {{ getFieldError('role') }}
+      </div>
+      <div class="role-description">
+        <small>
+          <strong>Viewer:</strong> Can view content only<br>
+          <strong>Editor:</strong> Can view and edit content<br>
+          <strong>Admin:</strong> Can manage users and settings<br>
+          <strong>Owner:</strong> Full access to all features
+        </small>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button 
+        type="button" 
+        class="btn btn-secondary" 
+        (click)="onCancel()">
+        Cancel
+      </button>
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="!collaboratorForm.valid">
+        <span *ngIf="!collaboratorForm.valid">Add Collaborator</span>
+        <span *ngIf="collaboratorForm.valid">✓ Add Collaborator</span>
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,227 @@
+.reject-dialog {
+  min-width: 500px;
+  max-width: 600px;
+}
+
+h2[mat-dialog-title] {
+  margin: 0 0 16px 0;
+  color: #d32f2f;
+  font-size: 24px;
+  font-weight: 600;
+  border-bottom: 2px solid #ffebee;
+  padding-bottom: 12px;
+}
+
+[mat-dialog-content] {
+  padding: 20px 0;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 16px 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+p strong {
+  color: #333;
+  font-weight: 600;
+}
+
+.reject-form {
+  margin-top: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #555;
+  font-size: 14px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: #d32f2f;
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+  }
+
+  &.error {
+    border-color: #d32f2f;
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+  }
+
+  &::placeholder {
+    color: #999;
+  }
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.error-message {
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+  min-height: 16px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: #555;
+  margin: 0;
+  padding: 8px 0;
+
+  &:hover {
+    color: #333;
+  }
+}
+
+.checkbox {
+  display: none;
+}
+
+.checkmark {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 4px;
+  margin-right: 12px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+}
+
+.checkbox:checked + .checkmark {
+  background-color: #d32f2f;
+  border-color: #d32f2f;
+
+  &::after {
+    opacity: 1;
+  }
+}
+
+.checkbox:focus + .checkmark {
+  box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+}
+
+[mat-dialog-actions] {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 0 0 0;
+  margin: 0;
+  border-top: 1px solid #e0e0e0;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-width: 100px;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+
+  &:hover:not(:disabled) {
+    background: #545b62;
+  }
+}
+
+.btn-danger {
+  background: #d32f2f;
+  color: white;
+
+  &:hover:not(:disabled) {
+    background: #b71c1c;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .reject-dialog {
+    min-width: 90vw;
+    max-width: 95vw;
+  }
+
+  h2[mat-dialog-title] {
+    font-size: 20px;
+  }
+
+  [mat-dialog-actions] {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+// Animation for form validation
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.form-control.error {
+  animation: shake 0.5s ease-in-out;
+}

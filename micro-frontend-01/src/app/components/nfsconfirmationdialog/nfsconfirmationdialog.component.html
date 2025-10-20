@@ -1,0 +1,42 @@
+<div class="confirmation-dialog">
+  <div class="dialog-header" [class]="'header-' + (data.type || 'info')">
+    <div class="icon-container">
+      <i class="icon" [class]="getIconClass()"></i>
+    </div>
+    <h2 class="dialog-title">{{ data.title }}</h2>
+  </div>
+  
+  <div class="dialog-content">
+    <p class="message">{{ data.message }}</p>
+    
+    <div class="additional-info" *ngIf="data.type === 'warning'">
+      <p class="warning-text">
+        <i class="warning-icon">⚠️</i>
+        This action cannot be undone.
+      </p>
+    </div>
+    
+    <div class="additional-info" *ngIf="data.type === 'danger'">
+      <p class="danger-text">
+        <i class="danger-icon">🚨</i>
+        This action will permanently delete the item.
+      </p>
+    </div>
+  </div>
+  
+  <div class="dialog-actions">
+    <button 
+      type="button" 
+      class="btn btn-secondary" 
+      (click)="onCancel()">
+      {{ data.cancelText || 'Cancel' }}
+    </button>
+    <button 
+      type="button" 
+      class="btn btn-primary" 
+      [class]="'btn-' + (data.type || 'info')"
+      (click)="onConfirm()">
+      {{ data.confirmText || 'Confirm' }}
+    </button>
+  </div>
+</div>

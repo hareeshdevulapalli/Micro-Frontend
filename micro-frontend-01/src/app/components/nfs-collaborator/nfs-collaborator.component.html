@@ -1,0 +1,29 @@
+<div class="collaborator-card">
+  <div class="collaborator-info">
+    <div class="avatar" [style.background-color]="getAvatarColor(collaborator.name)">
+      {{ getInitials(collaborator.name) }}
+    </div>
+    <div class="details">
+      <h4>{{ collaborator.name }}</h4>
+      <p>{{ collaborator.email }}</p>
+      <span class="role">{{ collaborator.role }}</span>
+    </div>
+  </div>
+  <div class="actions">
+    <span class="status" [class]="'status-' + collaborator.status">
+      {{ collaborator.status | titlecase }}
+    </span>
+    <button 
+      type="button" 
+      class="btn btn-sm btn-outline"
+      (click)="onEdit()">
+      Edit
+    </button>
+    <button 
+      type="button" 
+      class="btn btn-sm btn-danger"
+      (click)="onRemove()">
+      Remove
+    </button>
+  </div>
+</div>
