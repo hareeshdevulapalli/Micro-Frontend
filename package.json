@@ -1,0 +1,17 @@
+{
+  "name": "micro-frontend-native-federation",
+  "version": "1.0.0",
+  "description": "Angular Native Federation Micro Frontend Example",
+  "scripts": {
+    "start": "concurrently \"npm run start:container\" \"npm run start:mfe01\"",
+    "start:container": "cd container-ui && npm run start",
+    "start:mfe01": "cd micro-frontend-01 && npm run start",
+    "build": "npm run build:container && npm run build:mfe01",
+    "build:container": "cd container-ui && npm run build",
+    "build:mfe01": "cd micro-frontend-01 && npm run build",
+    "install:all": "npm install && cd container-ui && npm install && cd ../micro-frontend-01 && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
