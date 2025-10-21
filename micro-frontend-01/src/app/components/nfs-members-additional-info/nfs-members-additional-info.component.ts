@@ -1,5 +1,4 @@
 import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
 
 export interface MemberAdditionalInfo {
@@ -16,10 +15,9 @@ export interface MemberAdditionalInfo {
 
 @Component({
   selector: 'app-nfs-members-additional-info',
-  standalone: true,
+  standalone: false,
   templateUrl: './nfs-members-additional-info.component.html',
-  styleUrls: ['./nfs-members-additional-info.component.scss'],
-  imports: [CommonModule, ReactiveFormsModule, FormsModule]
+  styleUrls: ['./nfs-members-additional-info.component.scss']
 })
 export class NfsMembersAdditionalInfoComponent implements OnInit, OnChanges {
   @Input() memberInfo: MemberAdditionalInfo | null = null;

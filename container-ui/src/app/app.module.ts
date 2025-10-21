@@ -6,13 +6,15 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 // Import app components
 import { AppComponent } from './app.component';
+import { MicroFrontendViewerComponent } from './micro-frontend-viewer/micro-frontend-viewer.component';
 
 // Import routes
 import { routes } from './app.routes';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    MicroFrontendViewerComponent
   ],
   imports: [
     BrowserModule,

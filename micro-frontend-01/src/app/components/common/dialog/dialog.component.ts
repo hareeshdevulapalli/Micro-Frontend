@@ -1,5 +1,4 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
 // import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog'; // Commented out due to Material version issues
 
 export interface DialogData {
@@ -12,8 +11,7 @@ export interface DialogData {
 
 @Component({
   selector: 'app-dialog',
-  standalone: true,
-  imports: [CommonModule],
+  standalone: false,
   template: `
     <div class="dialog-container">
       <h2 class="dialog-title">{{ data.title }}</h2>

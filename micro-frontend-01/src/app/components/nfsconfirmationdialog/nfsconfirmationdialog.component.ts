@@ -1,5 +1,4 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
 // import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog'; // Commented out due to Material version issues
 
 export interface ConfirmationData {
@@ -12,10 +11,9 @@ export interface ConfirmationData {
 
 @Component({
   selector: 'app-nfsconfirmationdialog',
-  standalone: true,
+  standalone: false,
   templateUrl: './nfsconfirmationdialog.component.html',
-  styleUrls: ['./nfsconfirmationdialog.component.scss'],
-  imports: [CommonModule]
+  styleUrls: ['./nfsconfirmationdialog.component.scss']
 })
 export class NfsconfirmationdialogComponent {
   @Input() data: ConfirmationData = { title: '', message: '' };

@@ -6,7 +6,6 @@ import { LoadingService } from '../../core/services/loading.service';
 import { RepositoryService } from '../../core/services/repository.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 import { FormValidator } from '@syncfusion/ej2-inputs';
 import { Subject, Subscription } from 'rxjs';
 import { 
@@ -35,16 +34,9 @@ import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-my-nfs',
-  standalone: true,
+  standalone: false,
   templateUrl: './my-nfs.component.html',
-  styleUrls: ['./my-nfs.component.scss'],
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MultiSelectModule,
-    DropDownListModule,
-    DropDownTreeModule
-  ]
+  styleUrls: ['./my-nfs.component.scss']
 })
 export class MyNfsComponent implements OnInit, OnDestroy {
   nfsForm: FormGroup;

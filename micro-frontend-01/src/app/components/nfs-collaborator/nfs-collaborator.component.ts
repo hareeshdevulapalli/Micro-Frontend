@@ -1,5 +1,4 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 export interface Collaborator {
   id: string;
@@ -12,10 +11,9 @@ export interface Collaborator {
 
 @Component({
   selector: 'app-nfs-collaborator',
-  standalone: true,
+  standalone: false,
   templateUrl: './nfs-collaborator.component.html',
-  styleUrls: ['./nfs-collaborator.component.scss'],
-  imports: [CommonModule]
+  styleUrls: ['./nfs-collaborator.component.scss']
 })
 export class NfsCollaboratorComponent {
   @Input() collaborator!: Collaborator;

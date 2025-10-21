@@ -1,5 +1,4 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 export interface AdditionalMember {
@@ -12,8 +11,7 @@ export interface AdditionalMember {
 
 @Component({
   selector: 'app-nfs-additional-members',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  standalone: false,
   template: `
     <div class="additional-members">
       <h3>Additional Members</h3>

@@ -1,5 +1,4 @@
 import { Component, Output, EventEmitter, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 export interface NewCollaborator {
@@ -10,10 +9,9 @@ export interface NewCollaborator {
 
 @Component({
   selector: 'app-nfs-add-collaborator',
-  standalone: true,
+  standalone: false,
   templateUrl: './nfs-add-collaborator.component.html',
-  styleUrls: ['./nfs-add-collaborator.component.scss'],
-  imports: [CommonModule, ReactiveFormsModule]
+  styleUrls: ['./nfs-add-collaborator.component.scss']
 })
 export class NfsAddCollaboratorComponent implements OnInit {
   @Output() collaboratorAdded = new EventEmitter<NewCollaborator>();

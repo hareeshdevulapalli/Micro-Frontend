@@ -1,6 +1,5 @@
-import { initFederation } from '@angular-architects/native-federation';
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { AppModule } from './app/app.module';
 
-initFederation('federation.manifest.json')
-  .catch(err => console.error(err))
-  .then(_ => import('./bootstrap'))
+platformBrowserDynamic().bootstrapModule(AppModule)
   .catch(err => console.error(err));

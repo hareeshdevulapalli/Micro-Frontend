@@ -1,5 +1,4 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 // import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog'; // Commented out due to Material version issues
 
@@ -10,10 +9,9 @@ export interface RejectRequestData {
 
 @Component({
   selector: 'app-nfs-reject-request-dialog',
-  standalone: true,
+  standalone: false,
   templateUrl: './nfs-reject-request-dialog.component.html',
-  styleUrls: ['./nfs-reject-request-dialog.component.scss'],
-  imports: [CommonModule, ReactiveFormsModule]
+  styleUrls: ['./nfs-reject-request-dialog.component.scss']
 })
 export class NfsRejectRequestDialogComponent {
   @Input() data: RejectRequestData = { requestId: '', requestTitle: '' };
